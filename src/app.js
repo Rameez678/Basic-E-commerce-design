@@ -22,6 +22,7 @@ const closeCart = document.getElementById('closeCart');
 const cartItems = document.getElementById('cartItems');
 const cartSubtotal = document.getElementById('cartSubtotal');
 const cartCount = document.getElementById('cartCount');
+const btnCheckout = document.getElementById('checkoutBtn');
 
 const qvEl = document.getElementById('quickView');
 const qvBackdrop = document.getElementById('qvBackdrop');
@@ -35,6 +36,7 @@ const qvAdd = document.getElementById('qvAdd');
 const qvClose = document.getElementById('qvClose');
 
 const btnLogin = document.getElementById('btnLogin');
+const btnLoginMobile = document.getElementById('btnLoginMobile');
 const loginModal = document.getElementById('loginModal');
 const loginBackdrop = document.getElementById('loginBackdrop');
 const loginClose = document.getElementById('loginClose');
@@ -87,6 +89,10 @@ const products = [
   }
 ];
 
+function findProduct(id) {
+  return products.find((p) => p.id === id);
+}
+
 // ---------- State
 const state = {
   filter: 'all',
@@ -112,10 +118,6 @@ function getCartCount() {
 
 function getCartTotal() {
   return cart.reduce((sum, item) => sum + item.qty * item.price, 0);
-}
-
-function findProduct(id) {
-  return products.find((p) => p.id === id);
 }
 
 // ---------- Product rendering
@@ -369,6 +371,21 @@ cartItems?.addEventListener('input', (e) => {
   renderCart();
 });
 
+// ---------- Checkout
+// This is a portfolio/showcase build, not a live store — there's no
+// payment backend, so "Checkout" shows a friendly note rather than
+// either doing nothing or pretending to take payment.
+function handleCheckout() {
+  if (!cart.length) {
+    alert('Your cart is empty.');
+    return;
+  }
+
+  alert("This is a basic e-commerce so cannot go further.");
+}
+
+btnCheckout?.addEventListener('click', handleCheckout);
+
 // ---------- Product card button actions
 productsGrid?.addEventListener('click', (e) => {
   const addBtn = e.target.closest('[data-add]');
@@ -422,6 +439,10 @@ qvAdd?.addEventListener('click', () => {
 });
 
 // ---------- Login modal
+// NOTE: this is a client-only mock for showcase purposes. It accepts
+// any email/password and stores a fake "user" in localStorage — there
+// is no real authentication happening, which is fine for a portfolio
+// demo but shouldn't be presented as a working login system.
 function openLogin() {
   loginModal?.classList.remove('hidden');
 }
@@ -431,6 +452,10 @@ function closeLogin() {
 }
 
 btnLogin?.addEventListener('click', openLogin);
+btnLoginMobile?.addEventListener('click', () => {
+  mobileNav?.classList.add('hidden');
+  openLogin();
+});
 loginBackdrop?.addEventListener('click', closeLogin);
 loginClose?.addEventListener('click', closeLogin);
 
